@@ -1,5 +1,5 @@
 import React from "react";
-import "./index.css"; // make sure this path matches your project
+import "./index.css"; 
 
 function Header() {
   return (
@@ -126,16 +126,16 @@ function Pizza({ name, ingredients, price, photoName, soldOut }) {
 }
 
 function App() {
-  // const hour = new Date().getHours();
-  // const openHour = 12;
-  // const closeHour = 24;
+  const hour = new Date().getHours();
+  const openHour = 12;
+  const closeHour = 24;
 
-  // const isOpen = hour >= openHour && hour < closeHour;
+  const isOpen = hour >= openHour && hour < closeHour;
 
   return (
     <div className="container">
       <Header />
-      {/* {isOpen ? <Menu /> : <Closed />} */}
+      {isOpen ? <Menu /> : <Closed />}
       <Menu />
       <Footer />
     </div>
