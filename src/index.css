@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100;0,300;0,400;1,300&display=swap');
+
+/* ---------- Palette & tokens ---------- */
+:root {
+  --bg: #f7f2e9;
+  --accent: #edc84b;
+  --text: #252525;
+  --muted: #6b6b6b;
+  --card-border: rgba(37, 37, 37, 0.06);
+  --radius: 1rem;
+  --gap: 1.6rem;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Roboto Mono', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  font-size: 1.4rem;
+  min-height: 100vh;
+  padding: 3.2rem;
+  padding-bottom: 6rem;
+}
+
+/* ---------- App container ---------- */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+}
+
+/* ---------- Header / Brand (top-left) ---------- */
+.brand {
+  position: relative;
+  align-self: flex-start;
+  padding: 0.2rem 0;
+}
+
+.brand h1 {
+  font-size: clamp(2rem, 2.4rem, 2.8rem);
+  font-weight: 300;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-left: 0.2rem;
+}
+
+/* ---------- Menu heading ---------- */
+.menu-heading {
+  padding: 10px 0;
+  text-align: center;
+}
+
+.menu-heading h2 {
+  font-size: clamp(1.8rem, 2.2rem, 2.4rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+/* ---------- Pizza list (side-by-side, centered) ---------- */
+.pizza-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  justify-content: center; /* centers the row pair within the container */
+  align-items: flex-start;
+  padding: 0.6rem 0;
+}
+
+/* Each pizza item: simple inline presentation - no cards, no heavy UI */
+.pizza-item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  width: calc(50% - var(--gap)); /* exactly 2 per row */
+  min-width: 260px;
+  background: transparent;
+  padding: 0.6rem;
+  border-radius: var(--radius);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+/* Slight hover lift for affordance */
+.pizza-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(37, 37, 37, 0.05);
+}
+
+/* Photo */
+.pizza-photo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 0.8rem;
+  border: 1px solid var(--card-border);
+  display: block;
+}
+
+/* Info column */
+.pizza-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pizza-item h3 {
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--text);
+  margin: 0;
+}
+
+/* Ingredients fully readable (no truncation) */
+.pizza-item .ingredients {
+  font-size: 1.25rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: 0.2rem;
+  white-space: normal;
+  overflow: visible;
+}
+
+/* Price / sold out badge */
+.price {
+  margin-left: 0.6rem;
+  font-weight: 500;
+  color: #7a5300;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  align-self: flex-start;
+  background: rgba(237, 200, 75, 0.08);
+  border: 1px solid rgba(237, 200, 75, 0.18);
+  font-size: 1.8rem;
+}
+
+/* Sold out styling */
+.pizza-item.sold-out {
+  opacity: 0.55;
+}
+
+.pizza-item.sold-out .price {
+  background: rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.05);
+  color: var(--muted);
+}
+
+/* Footer */
+.footer {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+/* Closed message */
+.closed-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: var(--text);
+  padding: 2.4rem 1.2rem;
+  text-align: center;
+}
+
+.closed-message p:first-of-type {
+  font-size: 1.6rem;
+  color: var(--text);
+}
+
+/* ---------- Responsiveness ---------- */
+@media (max-width: 900px) {
+  /* smaller gap on narrow screens */
+  .pizza-list {
+    gap: 1.2rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .pizza-item {
+    width: calc(50% - var(--gap));
+  }
+  .pizza-photo {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    padding: 2rem 1.2rem;
+  }
+  .brand h1 {
+    font-size: 1.8rem;
+    letter-spacing: 0.18em;
+  }
+  .menu-heading h2 {
+    font-size: 1.6rem;
+  }
+
+  .pizza-list {
+    flex-direction: column;
+    gap: 1.2rem;
+    align-items: center;
+  }
+
+  .pizza-item {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .pizza-photo {
+    width: 90px;
+    height: 90px;
+  }
+
+  .pizza-item h3 {
+    font-size: 1.4rem;
+  }
+
+  .pizza-item .ingredients {
+    font-size: 1.15rem;
+    line-height: 1.45;
+  }
+
+  .price {
+    align-self: center;
+    margin-left: 0.8rem;
+    font-size: 1.6rem;
+  }
+}
